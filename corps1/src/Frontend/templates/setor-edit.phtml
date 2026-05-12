@@ -1,0 +1,44 @@
+<?php
+$this->headTitle($this->title);
+?>
+<h1><?=$this->escapeHtml($title)?></h1>
+<?php
+$form = $this->form;
+$form->prepare();
+
+echo $this->form($form);
+?>
+<script type="text/javascript">
+const form = document.getElementById('setor');
+
+form.addEventListener('click', async (event) => {
+    event.preventDefault();
+	
+    const formData = new FormData(form);
+    const fields = Object.fromEntries(formData.entries());
+    const operation = document.getElementById('submitbutton');
+    const method = (operation == 'Cadastrar' ? 'POST' : 'PUT');
+    const successMessage = 'Setor ' + (operation == 'Cadastrar' ? 'incluído' : 'alterado');
+    const parameter = (operation == 'Cadastrar' ? '' : '/' + fields['codigo']);
+
+    try {
+        const response = await fetch('<?=$this->backendUrl?>/tropa/setor' + parameter, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
+        });
+
+        if (response.ok) {
+            console.log('Setor ' + (operation == 'Cadastrar' ? 'incluído' : 'alterado') + '! Redirecionando...');
+            window.location.href = '/frontend/setor';
+        } else {
+            alert('Erro no servidor: ' + response.status);
+        }
+    } catch (error) {
+        console.error('Erro na requisição:', error);
+        alert('Não foi possível enviar os dados.');
+    }
+});
+</script>
