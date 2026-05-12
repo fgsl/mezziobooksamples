@@ -1,0 +1,41 @@
+<?php
+$title = 'Setores ';
+$this->headTitle($title);
+?>
+<h1><?=$this->escapeHtml($title)?></h1>
+<p>
+    <a href="<?=$this->url('frontend.setor.create')?>">Novo setor</a>
+</p>
+<table class="table">
+<tr>
+    <th>Código</th>
+    <th>Nome</th>
+    <th>&nbsp;</th>
+</tr>
+<?php foreach ($this->models as $model):?>
+<tr>
+    <td><?=$model->codigo?></td>
+    <td><?=$this->escapeHtml($model->nome)?></td>
+    <td>
+        <a href="<?=$this->url('frontend.setor.update',
+            ['codigo' => $model->codigo]
+            )?>">Editar</a>
+        <button class="delete" url="<?=$this->url('frontend.setor.delete',
+            ['codigo' => $model->codigo]
+            )?>">Remover</button>
+    </td>
+</tr>
+<?php endforeach ?>
+</table>
+<script type="text/javascript">
+const buttons = document.querySelectorAll('button.delete');
+
+buttons.forEach((button,index) => {
+	button.addEventListener('click', function (event) {
+		if (window.confirm('Deseja realmente apagar?')) {
+			url = button.getAttribute('url');
+			window.location.replace(url);	
+		}	
+	});
+});	    
+</script>
